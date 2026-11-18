@@ -1,0 +1,6 @@
+event,funnel_order,events_30d,users_30d,paying_users_30d
+install,1,14000,14000,500
+signup_completed,2,6400,6100,500
+paywall_viewed,3,5200,4000,500
+trial_started,4,1500,1450,500
+purchase,5,520,500,500

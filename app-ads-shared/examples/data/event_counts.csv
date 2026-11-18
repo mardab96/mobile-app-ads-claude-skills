@@ -1,0 +1,6 @@
+event,sdk_count,backend_count
+signup_completed,5200,5100
+onboarding_complete,3900,5200
+trial_started,1500,1450
+purchase,420,300
+purchase_restored,12,12

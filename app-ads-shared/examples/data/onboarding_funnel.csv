@@ -1,0 +1,6 @@
+stage,previous,current
+install,10000,10400
+app_open,8800,9000
+signup_completed,3600,3500
+trial_started,900,700
+paid,360,280

@@ -1,0 +1,7 @@
+source,platform_reported,mmp_count,store_count
+google_ads_android,6900,6400,
+meta_ads_android,4300,4000,
+google_ads_ios,2900,2400,
+meta_ads_ios,5200,3000,
+all_android_installs,,15900,17100
+all_ios_installs,,11200,8600

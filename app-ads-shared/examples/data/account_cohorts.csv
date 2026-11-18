@@ -1,0 +1,3 @@
+campaign,cohort_end,spend,paying_users,paying_users_d30,paying_users_d90,paying_users_d180,revenue_d7,revenue_d30,revenue_d90,revenue_d180,os,measurement
+account_ios,2026-05-15,19000.00,180,110,160,180,5000.00,12200.00,18700.00,23600.00,ios,full
+account_android,2026-05-15,21000.00,220,136,194,220,4200.00,10700.00,18200.00,23100.00,android,full
