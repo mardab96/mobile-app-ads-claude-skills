@@ -1,5 +1,7 @@
 # Mobile App Ads Claude Skills
 
+Full guide: [20 Free Claude Skills for Mobile App Ads](https://adlume.co/blog/mobile-app-ads-claude-skills/) on the AdLume blog.
+
 Twenty Claude Skills for the most common problems of a mobile app that buys installs and paying users on Google Ads and Meta Ads:
 
 - Installs do not pay.
