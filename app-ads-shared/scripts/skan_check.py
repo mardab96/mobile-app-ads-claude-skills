@@ -65,7 +65,7 @@ def main():
             if window not in ("1", "2", "3"):
                 raise ValueError(f"window must be 1, 2 or 3, got {window!r}")
             kind, value = parse_value(row["conversion_value"])
-            posts = num(row["postbacks"])
+            posts = num(row["postbacks"], count=True)
             if posts != int(posts):
                 raise ValueError("postbacks must be a whole number")
             entry = stats.setdefault(name, {"total": 0, "null": 0, "coarse": 0, "fine": 0, "zero": 0, "purchase": 0, "values": set(), "late_fine": 0})

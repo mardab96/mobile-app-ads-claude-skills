@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.1] - 2026-12-24
+
+### Fixed
+
+- Scripts now stop instead of guessing when a count has a dot between thousands, such as `5.000` installs, and ask you to remove the dot. Before, they read 5 installs instead of 5000.
+
 ## [1.0.0] - 2026-11-17
 
 Initial release.

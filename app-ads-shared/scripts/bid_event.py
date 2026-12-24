@@ -40,7 +40,7 @@ BUDGET_MULTIPLE = 10  # T29, daily budget over target cost per event
 
 
 def count(value, column):
-    number = num(value)
+    number = num(value, count=True)
     if number != int(number):
         raise ValueError(f"{column} must be a whole number, got {value!r}")
     return int(number)

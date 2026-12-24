@@ -370,6 +370,22 @@ def reader_checks():
     check("cpu blank spend exits 2", run("cpu.py", path)[0] == 2)
     path = temp_csv("source,platform_reported,mmp_count,store_count\na,abc,10,10\n")
     check("count_check non-numeric value exits 2", run("count_check.py", path)[0] == 2)
+    for helper, name, plain, dotted, *extra in (
+        ("count_check.py", "platform_counts.csv", "6900", "6.900"),
+        ("cpu.py", "cpu_campaigns.csv", "6400", "6.400"),
+        ("conversion_rate.py", "conversion_cohorts.csv", ",700,", ",1.700,", "--as-of", "2026-11-16", "--trial-days", "7"),
+        ("retention.py", "retention_cohorts.csv", ",700,", ",1.700,", "--as-of", "2026-11-16"),
+        ("roas_horizon.py", "roas_cohorts.csv", ",160,100,", ",1.160,100,", "--as-of", "2026-11-16", "--net-share", "0.85"),
+        ("roas_horizon.py", "roas_cohorts.csv", ",160,100,", ",1160,1.100,", "--as-of", "2026-11-16", "--net-share", "0.85"),
+        ("bid_event.py", "bid_events.csv", "14000,14000", "14.000,14000", "--platform", "google", "--splits", "2", "--spend", "21000", "--affordable-cost", "110", "--daily-budget", "700"),
+        ("skan_check.py", "skan_postbacks.csv", ",1200", ",1.200", "--purchase-from", "31"),
+        ("onboarding_steps.py", "onboarding_funnel.csv", "10400", "10.400"),
+        ("fatigue.py", "fatigue_daily.csv", ",1500,", ",1.500,"),
+    ):
+        with open(sample(name), encoding="utf-8") as handle:
+            path = temp_csv(handle.read().replace(plain, dotted, 1))
+        code, out, err = run(helper, path, *extra)
+        check(f"{helper} stops on a count with a dot between thousands", code == 2 and "remove the dot" in err, out + err)
     path = temp_csv("event,sdk_count,backend_count\npurchase,100,\n")
     code, out, err = run("count_check.py", path, "--events")
     check("count_check blank backend count is not guessed", code == 2 or "needs_data" in out + err, out + err)

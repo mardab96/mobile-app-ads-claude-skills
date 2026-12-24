@@ -98,7 +98,7 @@ def share_text(value):
 
 
 def count(value, decimal_comma, column):
-    number = num(value, decimal_comma)
+    number = num(value, decimal_comma, count=True)
     if number != int(number):
         raise ValueError(f"{column} must be a whole number, got {value!r}")
     return int(number)

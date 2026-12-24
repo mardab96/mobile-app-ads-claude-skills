@@ -47,7 +47,7 @@ def rate_text(value):
 
 
 def count(value, column):
-    number = num(value)
+    number = num(value, count=True)
     if number != int(number):
         raise ValueError(f"{column} must be a whole number, got {value!r}")
     return int(number)

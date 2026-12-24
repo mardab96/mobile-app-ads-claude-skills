@@ -35,7 +35,7 @@ EVENT_BAND = (0.80, 1.20)      # T08, SDK event count over backend count
 
 
 def count(value, column):
-    number = num(value)
+    number = num(value, count=True)
     if number != int(number):
         raise ValueError(f"{column} must be a whole number, got {value!r}")
     return int(number)

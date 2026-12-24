@@ -109,7 +109,7 @@ def main():
             if end > as_of:
                 raise ValueError(f"{name}: cohort_end after as-of date")
             spend = num(row["spend"], dc)
-            paying = num(row["paying_users"], dc)
+            paying = num(row["paying_users"], dc, count=True)
             system = (row.get("os") or "").strip().lower()
             if system and system not in ("ios", "android"):
                 raise ValueError(f"{name}: os must be ios or android, got {system!r}")
@@ -123,7 +123,7 @@ def main():
             for h in (30, 90, 180, 365):
                 cell = (row.get(f"paying_users_d{h}") or "").strip()
                 if cell:
-                    payers[h] = num(cell, dc)
+                    payers[h] = num(cell, dc, count=True)
             if spend <= 0:
                 raise ValueError(f"{name}: spend must be above zero")
             net = {}
