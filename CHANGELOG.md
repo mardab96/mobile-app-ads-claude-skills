@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.2] - 2026-12-26
+
+### Changed
+
+- The README now shows the current Lumy offer: a 7-day free trial. The skills did not change.
+
 ## [1.0.1] - 2026-12-24
 
 ### Fixed
